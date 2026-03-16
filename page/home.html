@@ -1,0 +1,65 @@
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="home-container">
+        <!-- INI BAGIAN HOME -->
+        <section id="home" class="hero">
+            <div class="hero-text">
+                <p>Hello, I'm</p>
+                <h1>Rafa Dzaki</h1>
+                <p>I'm a <span class="animated-text"></span></p>
+                <div class="social-icons">
+                    <a href="https://github.com/rfdzkii" target="_blank"><i class="bi bi-github"></i></a>
+                    <a href="https://www.instagram.com/rafadzakifd" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/muhammad-rafa-dzaki-f-a6253934b" target="_blank"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://discord.gg/Eg37ckNp" target="_blank"><i class="bi bi-discord"></i></a>
+                </div>
+            </div>
+            <div class="hero-profile">
+                <img src="../img/logo.png" alt="Profile" />
+            </div>
+        </section>
+    </div>
+
+    <script>
+
+        const words = ["Graphic Designer", "Web Designer", "Server Developer"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let currentText = "";
+        let isDeleting = false;
+        const speed = 100; // Kecepatan ketikan
+        const delay = 2000; // Waktu sebelum ganti kata
+
+        function typeEffect() {
+            const animatedText = document.querySelector(".animated-text");
+
+            if (!isDeleting) {
+                currentText = words[wordIndex].substring(0, charIndex + 1);
+                charIndex++;
+            } else {
+                currentText = words[wordIndex].substring(0, charIndex - 1);
+                charIndex--;
+            }
+
+            animatedText.innerHTML = currentText;
+
+            if (!isDeleting && charIndex === words[wordIndex].length) {
+                setTimeout(() => isDeleting = true, delay);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+            }
+
+            setTimeout(typeEffect, isDeleting ? speed / 2 : speed);
+        }
+
+    </script>
+<footer>
+    <p style="text-align: center; margin-bottom: 25px; color: #f3f3f3ad;">&copy; 2026 Rafa Dzaki. All rights reserved.</p>
+</footer>
+</body>
+</html>
